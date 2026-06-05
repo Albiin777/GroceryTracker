@@ -359,6 +359,33 @@ function MobileMenu({
   )
 }
 
+// ========== FOOTER COMPONENT ==========
+interface FooterProps {
+  darkMode: boolean
+}
+
+function Footer({ darkMode }: FooterProps) {
+  return (
+    <footer className={`w-full py-6 text-center text-xs font-normal transition-colors ${darkMode ? "text-gray-400" : "text-gray-600"}`}>
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+        <span>&copy; {new Date().getFullYear()} QuickCart. All rights reserved.</span>
+        <span className={`hidden sm:inline ${darkMode ? "text-gray-700" : "text-gray-400"}`}>|</span>
+        <span>
+          Created with {darkMode ? "🤍" : "💙"} by{" "}
+          <a
+            href="https://www.albiin.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`font-semibold hover:underline ${darkMode ? "text-blue-400 hover:text-blue-300" : "text-[#1a237e] hover:text-[#3949ab]"}`}
+          >
+            Albin
+          </a>
+        </span>
+      </div>
+    </footer>
+  )
+}
+
 // ========== MAIN APP COMPONENT ==========
 function App() {
   const [lists, setLists] = useState<CartList[]>([])
@@ -853,6 +880,7 @@ function App() {
             setShowAuthModal={setShowAuthModal}
           />
         )}
+        <Footer darkMode={darkMode} />
       </div>
     )
   }
@@ -1141,6 +1169,7 @@ function App() {
             </div>
             <span className="text-lg font-bold">Add Item</span>
           </div>
+          <Footer darkMode={darkMode} />
         </div>
 
         {/* Bottom bar: Added to To Buy notice + button */}
@@ -1402,6 +1431,7 @@ function App() {
             New list
           </div>
         </div>
+        <Footer darkMode={darkMode} />
       </div>
 
       {showAuthModal && (
