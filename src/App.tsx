@@ -1239,7 +1239,7 @@ function App() {
   })
 
   return (
-    <div className={`min-h-screen ${rootBgClass}`}>
+    <div className={`min-h-screen ${rootBgClass} flex flex-col justify-between`}>
       {/* Header */}
       <div className="px-4 py-4 text-white text-2xl font-medium tracking-tight
                       bg-gradient-to-r from-[#111636] to-[#31324E]/70
@@ -1431,8 +1431,8 @@ function App() {
             New list
           </div>
         </div>
-        <Footer darkMode={darkMode} />
       </div>
+      <Footer darkMode={darkMode} />
 
       {showAuthModal && (
         <AuthModal
