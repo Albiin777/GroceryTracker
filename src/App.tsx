@@ -187,17 +187,17 @@ function AuthModal({
               >
                 {showPassword ? (
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
-                      d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" 
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                      d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
                     />
                   </svg>
                 ) : (
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
-                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" 
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
                     />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
-                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" 
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
                     />
                   </svg>
                 )}
@@ -267,14 +267,14 @@ function MobileMenu({
 
   return (
     <div className="fixed inset-0 bg-black/50 z-50" onClick={() => setShowMobileMenu(false)}>
-      <div 
+      <div
         className="absolute right-0 top-0 w-64 bg-white shadow-xl rounded-bl-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-4 bg-gradient-to-r from-[#111636] to-[#31324E] text-white rounded-bl-2xl">
           <div className="flex items-center justify-between mb-2">
             <span className="font-bold text-lg">Menu</span>
-            <button 
+            <button
               onClick={() => setShowMobileMenu(false)}
               className="text-2xl hover:text-gray-300"
             >
@@ -288,7 +288,7 @@ function MobileMenu({
             </div>
           )}
         </div>
-        
+
         <div className="p-4 space-y-3">
           {user ? (
             showSignOutConfirm ? (
@@ -395,14 +395,14 @@ function App() {
   })
 
   const rootBgClass = darkMode
-  ? "bg-[#0f172a] text-gray-100" // slightly lighter dark
-  : "bg-[#cbd1d8] text-gray-900"
+    ? "bg-[#0f172a] text-gray-100" // slightly lighter dark
+    : "bg-[#cbd1d8] text-gray-900"
 
-useEffect(() => {
-  if (typeof window === "undefined") return
-  document.body.style.backgroundColor = darkMode ? "#0f172a" : "#cbd1d8"
-  localStorage.setItem("qc_dark_mode", darkMode ? "true" : "false")
-}, [darkMode])
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    document.body.style.backgroundColor = darkMode ? "#0f172a" : "#cbd1d8"
+    localStorage.setItem("qc_dark_mode", darkMode ? "true" : "false")
+  }, [darkMode])
   // Track if Firestore data has been loaded once
   const [initialLoadDone, setInitialLoadDone] = useState(false)
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -432,7 +432,7 @@ useEffect(() => {
       try {
         const userDocRef = doc(db, "users", user.uid)
         const docSnap = await getDoc(userDocRef)
-        
+
         if (docSnap.exists()) {
           const data = docSnap.data() as { lists?: any[] }
           if (data && data.lists) {
@@ -584,8 +584,8 @@ useEffect(() => {
   const saveListName = () => {
     if (activeList) {
       const newName = tempListName.trim() || "Untitled List"
-      setLists(prev => prev.map(list => 
-        list.id === activeListId 
+      setLists(prev => prev.map(list =>
+        list.id === activeListId
           ? { ...list, name: newName, lastEdited: new Date() }
           : list
       ))
@@ -600,17 +600,17 @@ useEffect(() => {
   }
 
   const saveItemName = (itemId: number) => {
-    setLists(prev => prev.map(list => 
-      list.id === activeListId 
-        ? { 
-            ...list, 
-            lastEdited: new Date(),
-            items: list.items.map(item => 
-              item.id === itemId 
-                ? { ...item, name: tempItemName }
-                : item
-            )
-          }
+    setLists(prev => prev.map(list =>
+      list.id === activeListId
+        ? {
+          ...list,
+          lastEdited: new Date(),
+          items: list.items.map(item =>
+            item.id === itemId
+              ? { ...item, name: tempItemName }
+              : item
+          )
+        }
         : list
     ))
     setEditingItemId(null)
@@ -618,20 +618,20 @@ useEffect(() => {
 
   const addItem = () => {
     const newItemId = Date.now()
-    setLists(prev => prev.map(list => 
-      list.id === activeListId 
-        ? { 
-            ...list, 
-            lastEdited: new Date(),
-            items: [...list.items, {
-              id: newItemId,
-              name: "",
-              checked: false,
-              lastBought: null,
-              lastBoughtQuantity: null,
-              quantity: "1"
-            }]
-          }
+    setLists(prev => prev.map(list =>
+      list.id === activeListId
+        ? {
+          ...list,
+          lastEdited: new Date(),
+          items: [...list.items, {
+            id: newItemId,
+            name: "",
+            checked: false,
+            lastBought: null,
+            lastBoughtQuantity: null,
+            quantity: "1"
+          }]
+        }
         : list
     ))
     setTempItemName("")
@@ -639,34 +639,34 @@ useEffect(() => {
   }
 
   const toggleItem = (itemId: number) => {
-    setLists(prev => prev.map(list => 
-      list.id === activeListId 
-        ? { 
-            ...list, 
-            lastEdited: new Date(),
-            items: list.items.map(item => {
-              if (item.id !== itemId) return item
-              const togglingToChecked = !item.checked
-              return {
-                ...item,
-                checked: togglingToChecked,
-                lastBought: togglingToChecked ? new Date() : item.lastBought,
-                lastBoughtQuantity: togglingToChecked ? item.quantity : item.lastBoughtQuantity
-              }
-            })
-          }
+    setLists(prev => prev.map(list =>
+      list.id === activeListId
+        ? {
+          ...list,
+          lastEdited: new Date(),
+          items: list.items.map(item => {
+            if (item.id !== itemId) return item
+            const togglingToChecked = !item.checked
+            return {
+              ...item,
+              checked: togglingToChecked,
+              lastBought: togglingToChecked ? new Date() : item.lastBought,
+              lastBoughtQuantity: togglingToChecked ? item.quantity : item.lastBoughtQuantity
+            }
+          })
+        }
         : list
     ))
   }
 
   const deleteItem = (itemId: number) => {
-    setLists(prev => prev.map(list => 
-      list.id === activeListId 
-        ? { 
-            ...list, 
-            lastEdited: new Date(),
-            items: list.items.filter(item => item.id !== itemId)
-          }
+    setLists(prev => prev.map(list =>
+      list.id === activeListId
+        ? {
+          ...list,
+          lastEdited: new Date(),
+          items: list.items.filter(item => item.id !== itemId)
+        }
         : list
     ))
   }
@@ -676,12 +676,12 @@ useEffect(() => {
     setLists(prev => prev.map(list =>
       list.id === activeListId
         ? {
-            ...list,
-            lastEdited: new Date(),
-            items: list.items.map(item =>
-              item.id === itemId ? { ...item, quantity: safeQuantity } : item
-            )
-          }
+          ...list,
+          lastEdited: new Date(),
+          items: list.items.map(item =>
+            item.id === itemId ? { ...item, quantity: safeQuantity } : item
+          )
+        }
         : list
     ))
   }
@@ -702,18 +702,18 @@ useEffect(() => {
 
     setLists(prev => {
       const existingToBuyList = prev.find(l => l.id === TO_BUY_LIST_ID)
-      
+
       if (existingToBuyList) {
         const existingNames = new Set(existingToBuyList.items.map(i => i.name.toLowerCase()))
         const newItems = uncheckedItems.filter(item => !existingNames.has(item.name.toLowerCase()))
-        
-        return prev.map(list => 
-          list.id === TO_BUY_LIST_ID 
-            ? { 
-                ...list, 
-                lastEdited: new Date(),
-                items: [...list.items, ...newItems]
-              }
+
+        return prev.map(list =>
+          list.id === TO_BUY_LIST_ID
+            ? {
+              ...list,
+              lastEdited: new Date(),
+              items: [...list.items, ...newItems]
+            }
             : list
         )
       } else {
@@ -778,7 +778,7 @@ useEffect(() => {
 
         <div className="flex-1 flex flex-col items-center justify-center p-6">
           <div className="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full text-center">
-            <div className="text-6xl mb-4">🛒</div>
+            <div className="text-6xl mb-4"><img src="new-cart-black.png" alt="cart" className="w-16 h-16 mx-auto" /></div>
             <h1 className="text-2xl font-bold text-gray-800 mb-2">Welcome to QuickCart</h1>
             <p className="text-gray-600 mb-6">
               Create and manage your shopping lists easily. Sign in to sync across devices or use without an account.
@@ -859,10 +859,10 @@ useEffect(() => {
 
   // --- VIEW 1: SINGLE LIST PAGE ---
   if (activeListId !== null && activeList) {
-    const filteredItems = activeList.items.filter(item => 
+    const filteredItems = activeList.items.filter(item =>
       item.name.toLowerCase().includes(searchQuery.toLowerCase())
     )
-    
+
     const uncheckedItems = filteredItems.filter(item => !item.checked)
     const checkedItems = filteredItems.filter(item => item.checked)
     const hasCheckedItems = checkedItems.length > 0
@@ -877,13 +877,13 @@ useEffect(() => {
                         bg-gradient-to-r from-[#111636] to-[#31324E]/70
                         bg-opacity-80 backdrop-blur-lg border-b border-white/10
                         shadow-md flex items-center gap-3">
-          <button 
+          <button
             onClick={goHome}
             className="text-3xl text-white hover:text-gray-300"
           >
             ←
           </button>
-          
+
           {isToBuyList ? (
             <div className="flex items-center gap-2 flex-1">
               <span className="text-xl font-medium tracking-tight">🛒 To Buy</span>
@@ -912,7 +912,7 @@ useEffect(() => {
                          outline-none flex-1 px-2 py-1 text-white"
             />
           ) : (
-            <span 
+            <span
               onClick={startEditingListName}
               className="text-xl font-medium tracking-tight cursor-pointer 
                          hover:text-gray-200 flex-1"
@@ -926,17 +926,17 @@ useEffect(() => {
         <div className="px-4 pt-4">
           <div className="flex items-center gap-3 px-4 py-3 rounded-xl
                           bg-[#111636]/30 text-white">
-            <svg 
-              className="w-5 h-5 text-gray-300 flex-shrink-0" 
-              fill="none" 
-              stroke="currentColor" 
+            <svg
+              className="w-5 h-5 text-gray-300 flex-shrink-0"
+              fill="none"
+              stroke="currentColor"
               viewBox="0 0 24 24"
             >
-              <path 
-                strokeLinecap="round" 
-                strokeLinejoin="round" 
-                strokeWidth={2} 
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" 
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
               />
             </svg>
             <input
@@ -947,7 +947,7 @@ useEffect(() => {
               className="bg-transparent outline-none flex-1 text-white placeholder-gray-400"
             />
             {searchQuery && (
-              <button 
+              <button
                 onClick={() => setSearchQuery("")}
                 className="text-gray-400 hover:text-white"
               >
@@ -961,7 +961,7 @@ useEffect(() => {
         <div className="flex-1 overflow-y-auto p-4 pb-24 space-y-3">
           {/* Unchecked Items */}
           {uncheckedItems.map(item => (
-            <div 
+            <div
               key={item.id}
               className="flex items-center gap-3 p-4 rounded-xl
                          bg-gradient-to-r from-[#111636]/80 to-[#31324E]/60
@@ -1049,7 +1049,7 @@ useEffect(() => {
 
           {/* Checked Items */}
           {checkedItems.map(item => (
-            <div 
+            <div
               key={item.id}
               className="flex items-center gap-3 p-4 rounded-xl
                          bg-gradient-to-r from-[#111636]/50 to-[#31324E]/40
@@ -1108,13 +1108,13 @@ useEffect(() => {
 
               {/* Quantity input */}
               <input
-                  type="text"
-                  value={item.quantity}
-                  onChange={(e) => updateItemQuantity(item.id, e.target.value)}
-                  onFocus={(e) => e.target.select()}
-                  placeholder="Qty"
-                  className="w-16 px-1 py-1 rounded bg-white/10 text-center text-xs border border-white/20 text-white flex-shrink-0"
-                />
+                type="text"
+                value={item.quantity}
+                onChange={(e) => updateItemQuantity(item.id, e.target.value)}
+                onFocus={(e) => e.target.select()}
+                placeholder="Qty"
+                className="w-16 px-1 py-1 rounded bg-white/10 text-center text-xs border border-white/20 text-white flex-shrink-0"
+              />
 
               <button
                 onClick={() => deleteItem(item.id)}
@@ -1145,32 +1145,32 @@ useEffect(() => {
 
         {/* Bottom bar: Added to To Buy notice + button */}
         {!isToBuyList && (
-  <div className="fixed bottom-0 left-0 right-0 p-4 bg-[#b8bfc7] border-t border-gray-400/30 shadow-lg flex flex-col gap-2 items-center">
-    {uncheckedItems.length > 0 && showAddedToToBuyNotice && (
-      <div className="px-3 py-1 rounded-full bg-green-600 text-white text-xs shadow">
-        ✅ Added to "To Buy" list
-      </div>
-    )}
+          <div className="fixed bottom-0 left-0 right-0 p-4 bg-[#b8bfc7] border-t border-gray-400/30 shadow-lg flex flex-col gap-2 items-center">
+            {uncheckedItems.length > 0 && showAddedToToBuyNotice && (
+              <div className="px-3 py-1 rounded-full bg-green-600 text-white text-xs shadow">
+                ✅ Added to "To Buy" list
+              </div>
+            )}
 
-    <button
-      onClick={addToToBuyList}
-      disabled={uncheckedItems.length === 0}
-      className={`w-full py-4 rounded-xl font-bold text-lg
+            <button
+              onClick={addToToBuyList}
+              disabled={uncheckedItems.length === 0}
+              className={`w-full py-4 rounded-xl font-bold text-lg
                   text-white shadow-lg
                   transform transition
                   flex items-center justify-center gap-2
                   ${uncheckedItems.length === 0
-                    ? "opacity-40 cursor-not-allowed"
-                    : "active:scale-[0.98]"}
+                  ? "opacity-40 cursor-not-allowed"
+                  : "active:scale-[0.98]"}
                   ${darkMode
-                    ? "bg-gradient-to-r from-[#4b5563] to-[#6b7280]"   // greyer in dark mode
-                    : "bg-gradient-to-r from-[#1a237e] to-[#3949ab] hover:from-[#1a237e] hover:to-[#5c6bc0]"}`}
-    >
-      <img src="/cart-plus-svgrepo-com.png" alt="cart" className="w-6 h-6" />
-      <span>Add to "To Buy" List</span>
-    </button>
-  </div>
-)}
+                  ? "bg-gradient-to-r from-[#4b5563] to-[#6b7280]"   // greyer in dark mode
+                  : "bg-gradient-to-r from-[#1a237e] to-[#3949ab] hover:from-[#1a237e] hover:to-[#5c6bc0]"}`}
+            >
+              <img src="/cart-plus-svgrepo-com.png" alt="cart" className="w-6 h-6" />
+              <span>Add to "To Buy" List</span>
+            </button>
+          </div>
+        )}
 
         {showAuthModal && (
           <AuthModal
@@ -1220,7 +1220,7 @@ useEffect(() => {
           <img src="/new-cart-white.png" alt="icon" className="w-10 h-10" />
           <span>QuickCart</span>
         </div>
-        
+
         {/* Desktop */}
         <div className="hidden md:flex items-center gap-3">
           {/* Dark mode toggle */}
@@ -1306,16 +1306,16 @@ useEffect(() => {
         {sortedLists.map(list => {
           const isToBuyList = list.id === TO_BUY_LIST_ID
           const uncheckedCount = list.items.filter(i => !i.checked).length
-          
+
           return (
             <div
               key={list.id}
               className={`flex items-center justify-between gap-4 p-4 rounded-xl
                          text-white shadow-lg w-full cursor-pointer
-                         ${isToBuyList 
-                           ? 'bg-gradient-to-r from-[#1a237e] to-[#3949ab] ring-2 ring-blue-400/50' 
-                           : 'bg-gradient-to-r from-[#111636]/80 to-[#31324E]/60'
-                         }`}
+                         ${isToBuyList
+                  ? 'bg-gradient-to-r from-[#1a237e] to-[#3949ab] ring-2 ring-blue-400/50'
+                  : 'bg-gradient-to-r from-[#111636]/80 to-[#31324E]/60'
+                }`}
               onClick={(e) => {
                 if ((e.target as HTMLElement).closest('button')) return
                 openList(list.id)
