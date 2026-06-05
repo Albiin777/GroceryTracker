@@ -1246,7 +1246,7 @@ function App() {
                       bg-opacity-80 backdrop-blur-lg border-b border-white/10
                       shadow-md flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <img src="/new-cart-white.png" alt="icon" className="w-10 h-10" />
+          <img src="/new-cart-white.png" alt="icon" className="w-9 h-9" />
           <span>QuickCart</span>
         </div>
 
